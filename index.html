@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAGPIE: Memory-augmented Affordance Grounding via Point-cloud Instance Selection</title>
+<meta name="description" content="MAGPIE grounds language-specified 3D affordances: large models only propose a coarse region, and three lightweight heads (5.05M parameters) resolve every fine instance distinction from 3D geometry. ICLR 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/style.css">
+<script type="importmap">{"imports": {"three": "./static/js/three.module.min.js"}}</script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container narrow center">
+    <div class="venue-pill">ICLR 2027</div>
+    <h1 class="title"><span class="brand">MAGPIE</span></h1>
+    <p class="subtitle">Memory-augmented Affordance Grounding via<br>Point-cloud Instance Selection</p>
+    <p class="authors">
+      <span>Wei-Syuan Liao</span><span>Bor-Jiun Lin</span><span>Chun-Yi Lee</span>
+    </p>
+    <p class="affil">National Taiwan University</p>
+    <nav class="buttons">
+      <a class="btn" href="https://openreview.net/forum?id=7l7yCCeSYj" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v6h6M9 13h8M9 17h8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        Paper</a>
+      <a class="btn" href="https://github.com/Flora-Liao/MAGPIE" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+        Code</a>
+      <a class="btn" href="https://huggingface.co/lws0111/MAGPIE" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Checkpoints</a>
+      <a class="btn ghost" href="#demo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5M12 12v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        Interactive demo</a>
+      <a class="btn ghost" href="#bibtex">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4H4v16h3M17 4h3v16h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        BibTeX</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="container">
+  <figure class="figure">
+    <img src="static/images/overview.jpg" alt="Overview: view-based prior work versus MAGPIE" loading="eager">
+    <figcaption><b>Where the instance decision is made.</b> View-based methods route the decision through 2D views of
+      the scene, captured or rendered, and let a VLM select the instance. MAGPIE uses the VLM only for coarse region
+      parsing and resolves the final choice among candidate instances directly in 3D.</figcaption>
+  </figure>
+  <div class="tldr">
+    <span class="tag">TL;DR</span>
+    MAGPIE grounds language-specified 3D affordances by using large models only for coarse region proposal, and
+    resolves every fine instance distinction from 3D geometry with three lightweight heads (<b>5.05M</b> trained parameters).
+  </div>
+</section>
+
+<section class="container narrow" id="abstract">
+  <h2>Abstract</h2>
+  <p>Language-guided 3D affordance grounding requires a model to segment, directly in a 3D scene, the functional element
+    that an instruction refers to. The leading methods answer it with scale: an 8B–72B vision–language model operates
+    inside the grounding loop, every query incurs its forward-pass cost, and the decision rests on captured RGB-D frames
+    in which the element may be occluded by its own carrier or absent from every view. Such models are designed to turn
+    language into an executable goal, whereas the choice among instances of the same type depends on where each
+    candidate lies relative to the others, a 3D signal that prior work largely leaves unused.</p>
+  <p>MAGPIE therefore restricts the large models to a coarse region and settles the question in 3D. Specifically, a
+    frozen vision–language model parses the instruction and selects a rendered view, a frozen grounder delimits the
+    candidate set to one region of that view, and no large model is consulted again. MAGPIE stacks three lightweight
+    heads on frozen point-cloud features: a type head proposes candidate instances, a set-selector resolves which
+    same-category instance the instruction refers to, and a refine head tightens the selection into the final mask. The
+    heads consume no image, captured or rendered, and disambiguate visually near-identical instances from 3D structure
+    alone.</p>
+  <p>On SceneFun3D, MAGPIE leads the strongest point-cloud-only prior work on every reported metric, surpasses
+    peer-reviewed RGB pipelines up to 72B on AP<sub>50</sub> and AP<sub>25</sub>, and exceeds concurrent 30B systems on
+    AP<sub>50</sub> with three orders of magnitude fewer trainable parameters.</p>
+</section>
+
+<section class="container" id="method">
+  <h2 class="center">How it works</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Coarse region</h3>
+      <p>A frozen VLM (Qwen3.5-9B) parses the instruction and picks one of eight center-out renders of the point cloud.
+        A frozen grounder (LocateAnything-3B) boxes the region. <b>No large model is consulted after this.</b></p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Type head &rarr; candidates</h3>
+      <p>On frozen Concerto point features, a type head proposes every instance of the parsed affordance type; the
+        clusters whose centroid falls in the region form the candidate set, occluded ones included.</p>
+    </div>
+    <div class="step accent">
+      <div class="step-num">3</div>
+      <h3>Set-Selector</h3>
+      <p>A language-conditioned set transformer compares the candidates <i>with each other</i>: “leftmost” or
+        “second” is a property of the arrangement, not of a single instance.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h3>Refine head</h3>
+      <p>The selected instance is tightened into the final per-point mask. The three heads train in about five minutes
+        on cached features.</p>
+    </div>
+  </div>
+</section>
+
+<section class="demo-band" id="demo">
+  <div class="container">
+    <h2 class="center">Interactive results</h2>
+    <p class="center lead">The SceneFun3D validation examples of the paper's appendix. Drag to orbit, scroll to zoom,
+      right-drag to pan. MAGPIE's masks are its Table&nbsp;1 outputs; IoU is the per-description score of the official
+      evaluator.</p>
+
+    <div class="demo">
+      <aside class="queries" id="queries" aria-label="Choose an instruction"></aside>
+
+      <div class="viewer-col">
+        <div class="viewer" id="viewer">
+          <div class="viewer-hud">
+            <span class="aff" id="hud-aff"></span>
+            <span class="iou" id="hud-iou"></span>
+          </div>
+          <div class="viewer-loading" id="loading">Loading point cloud…</div>
+          <div class="viewer-tools">
+            <button class="icon" id="btn-reset" title="Reset view" aria-label="Reset view">
+              <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="icon" id="btn-rotate" title="Auto-rotate" aria-label="Auto-rotate" aria-pressed="false">
+              <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 3v6h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="seg" role="tablist" id="modes">
+            <button data-mode="compare" class="on">MAGPIE vs. GT</button>
+            <button data-mode="pred">MAGPIE</button>
+            <button data-mode="gt">Ground truth</button>
+            <button data-mode="cand">Candidates</button>
+            <button data-mode="rgb">Scan only</button>
+          </div>
+          <div class="ctl-row">
+            <label class="switch"><input type="checkbox" id="xray" checked><span></span> See through occluders</label>
+            <label class="slider">Point size <input type="range" id="psize" min="0.5" max="2.5" step="0.1" value="1"></label>
+          </div>
+          <div class="legend" id="legend"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stages">
+      <div class="stages-head">
+        <h3>Stage by stage</h3>
+        <p>The same example as in the paper's appendix figure. Click a panel to enlarge.</p>
+      </div>
+      <div class="stage-strip" id="stages"></div>
+    </div>
+  </div>
+</section>
+
+<section class="container" id="results">
+  <h2 class="center">Results</h2>
+  <div class="results-grid">
+    <div>
+      <h3>SceneFun3D validation (445 descriptions)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Method</th><th>VLM in the loop</th><th>Trained params</th><th>AP<sub>50</sub></th><th>AP<sub>25</sub></th><th>mIoU</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Fun3DU-9B*</td><td>Molmo-7B</td><td>none</td><td>11.0</td><td>21.6</td><td>10.7</td></tr>
+            <tr><td>AffordBot-72B*</td><td>Qwen2.5-VL-72B</td><td>39.6M</td><td>20.0</td><td>24.5</td><td>14.2</td></tr>
+            <tr class="ours"><td>MAGPIE (ours)</td><td>none</td><td>5.05M</td><td><b>35.5</b></td><td><b>47.2</b></td><td><b>22.3</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Query-level protocol of Fun3DU / AffordBot, predicted affordance type. * reproduced by us.
+        Under the official SceneFun3D instance-level protocol MAGPIE also leads: 11.25 AP<sub>50</sub> vs. 7.11
+        (AffordBot-72B) and 3.41 (Fun3DU-9B).</p>
+      <h3 class="mt">Why the selector matters</h3>
+      <p class="note">Same candidate sets, only the selection rule changes (predicted type).</p>
+      <div class="bars" id="selbars"></div>
+    </div>
+    <figure class="figure">
+      <img src="static/images/radar.jpg" alt="Radar chart across SceneFun3D, AGPIL and LASO" loading="lazy">
+      <figcaption><b>Breadth across three benchmarks.</b> MAGPIE against the strongest point-cloud-only baseline of each
+        benchmark: AffordBot-72B on SceneFun3D (AP, AP<sub>50</sub>, AP<sub>25</sub>, mIoU) and PointRefer on the seen
+        and unseen splits of AGPIL (full view) and LASO (mIoU). Each axis is scaled independently.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="container narrow" id="bibtex">
+  <h2>BibTeX</h2>
+  <div class="bib">
+    <button class="copy" id="copy-bib">Copy</button>
+<pre id="bib-text">@inproceedings{liao2027magpie,
+  title     = {{MAGPIE}: Memory-augmented Affordance Grounding via Point-cloud Instance Selection},
+  author    = {Liao, Wei-Syuan and Lin, Bor-Jiun and Lee, Chun-Yi},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=7l7yCCeSYj}
+}</pre>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container narrow center">
+    <p>Point clouds: SceneFun3D validation scans, shown for research purposes.
+      Page layout inspired by the <a href="https://github.com/nerfies/nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> project page.</p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden><img alt=""><p></p></div>
+
+<script type="module" src="static/js/demo.js"></script>
+</body>
+</html>

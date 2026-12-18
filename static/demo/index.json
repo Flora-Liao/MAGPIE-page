@@ -1,0 +1,87 @@
+[
+ {
+  "id": "success1",
+  "kind": "success",
+  "row": 1,
+  "query": "Open the middle drawer of the wooden TV stand",
+  "affordance": "pinch_pull",
+  "scene": "455342",
+  "n": 179750,
+  "n_cand": 29,
+  "selected": 14,
+  "eye": [
+   -1.757,
+   0.211,
+   1.363
+  ],
+  "iou": 0.682
+ },
+ {
+  "id": "success2",
+  "kind": "success",
+  "row": 2,
+  "query": "Open the top left drawer of the wooden closet",
+  "affordance": "pinch_pull",
+  "scene": "434897",
+  "n": 127006,
+  "n_cand": 37,
+  "selected": 4,
+  "eye": [
+   -0.7,
+   1.545,
+   1.396
+  ],
+  "iou": 0.822
+ },
+ {
+  "id": "success3",
+  "kind": "success",
+  "row": 3,
+  "query": "Open the glass door that leads to the patio",
+  "affordance": "hook_turn",
+  "scene": "466916",
+  "n": 181238,
+  "n_cand": 11,
+  "selected": 8,
+  "eye": [
+   -2.479,
+   -0.425,
+   0.802
+  ],
+  "iou": 0.498
+ },
+ {
+  "id": "success4",
+  "kind": "success",
+  "row": 4,
+  "query": "Open the second from the right closet door",
+  "affordance": "hook_pull",
+  "scene": "466437",
+  "n": 186324,
+  "n_cand": 13,
+  "selected": 5,
+  "eye": [
+   1.897,
+   -1.698,
+   0.699
+  ],
+  "iou": 0.725
+ },
+ {
+  "id": "success5",
+  "kind": "success",
+  "row": 5,
+  "query": "Open the window door that leads to the balcony",
+  "affordance": "hook_turn",
+  "scene": "466841",
+  "n": 144937,
+  "n_cand": 9,
+  "selected": 3,
+  "eye": [
+   -1.732,
+   0.221,
+   1.009
+  ],
+  "iou": 0.758
+ }
+]
