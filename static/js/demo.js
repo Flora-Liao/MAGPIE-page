@@ -2,11 +2,11 @@ import * as THREE from 'three';
 import { OrbitControls } from './OrbitControls.js';
 
 const COL = {
-  gt: [0x18, 0xa0, 0x58], pred: [0xd6, 0x1f, 0x87], both: [0xf0, 0xa5, 0x00],
-  sel: [0xd6, 0x1f, 0x87],
+  gt: [0x23, 0x96, 0x6a], pred: [0xc8, 0x45, 0x7f], both: [0xee, 0xa9, 0x3a],
+  sel: [0xc8, 0x45, 0x7f],
 };
-const PAL = [[78, 121, 167], [118, 183, 178], [237, 201, 72], [156, 117, 95], [140, 140, 200], [242, 142, 43],
-             [96, 125, 139], [188, 160, 110], [95, 170, 205]];   // nothing near magenta (selected) or green (GT)
+const PAL = [[118, 150, 205], [86, 170, 165], [214, 186, 110], [150, 120, 140], [120, 150, 145], [226, 150, 90],
+             [150, 175, 225], [175, 140, 110], [90, 135, 160]];   // muted, kin to the page palette; nothing near the magenta / green   // nothing near magenta (selected) or green (GT)
 const PANELS = [['view', 'Selected view'], ['boxes', 'ROI + GT'], ['candidates', 'Candidates'],
                 ['fun3du', 'Fun3DU'], ['affordbot', 'AffordBot'], ['ours', 'MAGPIE'], ['gt', 'Ground truth']];
 const LEGEND = {
