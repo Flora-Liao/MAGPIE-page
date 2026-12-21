@@ -156,38 +156,166 @@
   </div>
 </section>
 
+<!-- RESULTS:BEGIN -->
 <section class="container" id="results">
   <h2 class="center">Results</h2>
-  <div class="results-grid">
-    <div>
-      <h3>SceneFun3D validation (445 descriptions)</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Method</th><th>VLM in the loop</th><th>Trained params</th><th>AP<sub>50</sub></th><th>AP<sub>25</sub></th><th>mIoU</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Fun3DU-9B*</td><td>Molmo-7B</td><td>none</td><td>11.0</td><td>21.6</td><td>10.7</td></tr>
-            <tr><td>AffordBot-72B*</td><td>Qwen2.5-VL-72B</td><td>39.6M</td><td>20.0</td><td>24.5</td><td>14.2</td></tr>
-            <tr class="ours"><td>MAGPIE (ours)</td><td>none</td><td>5.05M</td><td><b>35.5</b></td><td><b>47.2</b></td><td><b>22.3</b></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note">Query-level protocol of Fun3DU / AffordBot, predicted affordance type. * reproduced by us.
-        Under the official SceneFun3D instance-level protocol MAGPIE also leads: 11.25 AP<sub>50</sub> vs. 7.11
-        (AffordBot-72B) and 3.41 (Fun3DU-9B).</p>
-      <h3 class="mt">Why the selector matters</h3>
-      <p class="note">Same candidate sets, only the selection rule changes (predicted type).</p>
-      <div class="bars" id="selbars"></div>
-    </div>
-    <figure class="figure">
-      <img src="static/images/radar.jpg" alt="Radar chart across SceneFun3D, AGPIL and LASO" loading="lazy">
-      <figcaption><b>Breadth across three benchmarks.</b> MAGPIE against the strongest point-cloud-only baseline of each
-        benchmark: AffordBot-72B on SceneFun3D (AP, AP<sub>50</sub>, AP<sub>25</sub>, mIoU) and PointRefer on the seen
-        and unseen splits of AGPIL (full view) and LASO (mIoU). Each axis is scaled independently.</figcaption>
-    </figure>
+  <p class="center lead">All tables are reproduced from the ICLR 2027 camera-ready.</p>
+
+  <h3 class="rsub">Scene-level grounding on SceneFun3D</h3>
+  <figure class="ptable wide" id="table1">
+  <figcaption><span class="tnum">Table 1</span> <b>Task-driven affordance grounding on the SceneFun3D validation split.</b> The upper block consumes captured RGB-D frames and the lower block operates on the point cloud alone. Bold marks the best entry per column within a block, and shaded rows are concurrent arXiv preprints. * marks results we reproduced, ‡ results we could not reproduce and therefore quote from the original paper. The last block gives MAGPIE the ground-truth affordance type and is excluded from the bolding.</figcaption>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Method</th><th>VLM sel.</th><th>RGB</th><th>AP</th><th>AP<sub>50</sub></th><th>AP<sub>25</sub></th><th>AR</th><th>AR<sub>50</sub></th><th>AR<sub>25</sub></th><th>mIoU</th></tr></thead>
+    <tbody>
+      <tr class=""><td>Fun3DU-9B</td><td>✓</td><td>✓</td><td>7.6</td><td>16.9</td><td>33.3</td><td><b>27.4</b></td><td>38.2</td><td>46.7</td><td>15.2</td></tr>
+      <tr class=""><td>Fun3DU-9B<sup>*</sup></td><td>✓</td><td>✓</td><td>5.6</td><td>11.0</td><td>21.6</td><td>27.4</td><td>35.7</td><td>44.0</td><td>10.7</td></tr>
+      <tr class=""><td>TASA-72B<sup>‡</sup></td><td>✓</td><td>✓</td><td><b>23.2</b></td><td>26.9</td><td>28.6</td><td>–</td><td>–</td><td>–</td><td>19.7</td></tr>
+      <tr class="shade"><td>T-FunS3D</td><td>×</td><td>✓</td><td>8.1</td><td>17.8</td><td>34.5</td><td>23.8</td><td>35.8</td><td>46.9</td><td>15.7</td></tr>
+      <tr class="shade"><td>AffordMem-32B</td><td>✓</td><td>✓</td><td>–</td><td>20.1</td><td>41.7</td><td>–</td><td>44.0</td><td>50.6</td><td>17.3</td></tr>
+      <tr class="shade"><td>UniFunc3D-8B</td><td>✓</td><td>✓</td><td>–</td><td>23.8</td><td>44.0</td><td>–</td><td>46.1</td><td>55.5</td><td>20.9</td></tr>
+      <tr class="shade"><td>UniFunc3D-30B</td><td>✓</td><td>✓</td><td>–</td><td><b>31.2</b></td><td><b>51.0</b></td><td>–</td><td><b>47.0</b></td><td><b>58.9</b></td><td><b>24.3</b></td></tr>
+      <tr class="rule"><td colspan="10"></td></tr>
+      <tr class=""><td>AffordBot-32B<sup>*</sup></td><td>✓</td><td>×</td><td>8.8</td><td>12.1</td><td>17.3</td><td>9.0</td><td>13.3</td><td>17.3</td><td>8.9</td></tr>
+      <tr class=""><td>AffordBot-72B</td><td>✓</td><td>×</td><td>15.5</td><td>20.0</td><td>23.3</td><td>–</td><td>–</td><td>–</td><td>14.0</td></tr>
+      <tr class=""><td>AffordBot-72B<sup>*</sup></td><td>✓</td><td>×</td><td>15.2</td><td>20.0</td><td>24.5</td><td>13.4</td><td>19.1</td><td>22.7</td><td>14.2</td></tr>
+      <tr class="ours"><td><b>MAGPIE (ours)</b></td><td>×</td><td>×</td><td><b>22.7</b></td><td><b>35.5</b></td><td><b>47.2</b></td><td><b>24.8</b></td><td><b>38.0</b></td><td><b>46.7</b></td><td><b>22.3</b></td></tr>
+      <tr class="rule"><td colspan="10"></td></tr>
+      <tr class="section"><td colspan="10">(Oracle affordance type)</td></tr>
+      <tr class=""><td><b>MAGPIE (ours)</b></td><td>×</td><td>×</td><td>23.5</td><td>37.5</td><td>53.7</td><td>28.0</td><td>42.7</td><td>55.1</td><td>24.9</td></tr>
+    </tbody>
+  </table></div>
+</figure>
+
+  <h3 class="rsub">Analysis</h3>
+  <div class="tgrid">
+    <figure class="ptable" id="table2">
+  <figcaption><span class="tnum">Table 2</span> <b>Ablation on the SceneFun3D validation split</b>, under the ground-truth type. <i>Sel.</i> denotes the instance-selection accuracy that Section 4.4 defines.</figcaption>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>Sel.</th><th>AP</th><th>AP<sub>50</sub></th><th>AP<sub>25</sub></th><th>AR</th><th>AR<sub>50</sub></th><th>AR<sub>25</sub></th><th>mIoU</th></tr></thead>
+    <tbody>
+      <tr class="section"><td colspan="9">Mask source (τ = 0.97)</td></tr>
+      <tr class=""><td><b>MAGPIE (full)</b></td><td>69.3</td><td><b>23.5</b></td><td><b>37.5</b></td><td><b>53.7</b></td><td><b>28.0</b></td><td><b>42.7</b></td><td><b>55.1</b></td><td><b>24.9</b></td></tr>
+      <tr class=""><td>w/o refine head</td><td>69.3</td><td>16.6</td><td>26.7</td><td>41.1</td><td>27.7</td><td>37.8</td><td>47.0</td><td>18.8</td></tr>
+      <tr class="section"><td colspan="9">Feature-cut threshold τ</td></tr>
+      <tr class=""><td>off (xyz CC only)</td><td><b>70.6</b></td><td>20.8</td><td>32.8</td><td>48.1</td><td>28.0</td><td>41.1</td><td>52.8</td><td>23.1</td></tr>
+      <tr class=""><td>τ = 0.95</td><td>69.2</td><td>23.1</td><td>36.6</td><td>52.8</td><td><b>28.5</b></td><td><b>43.4</b></td><td>55.1</td><td>24.8</td></tr>
+      <tr class=""><td>τ = 0.97 (default)</td><td>69.3</td><td>23.5</td><td>37.5</td><td>53.7</td><td>28.0</td><td>42.7</td><td>55.1</td><td>24.9</td></tr>
+      <tr class=""><td>τ = 0.99</td><td>55.2</td><td><b>25.2</b></td><td><b>39.3</b></td><td><b>54.4</b></td><td>25.6</td><td>41.4</td><td>53.5</td><td>24.8</td></tr>
+      <tr class="section"><td colspan="9">Selection ceiling</td></tr>
+      <tr class=""><td>box-oracle selection</td><td>–</td><td>24.9</td><td>40.0</td><td>57.5</td><td>30.7</td><td>47.4</td><td>59.3</td><td>26.6</td></tr>
+    </tbody>
+  </table></div>
+</figure>
+    <figure class="ptable" id="table4">
+  <figcaption><span class="tnum">Table 4</span> <b>Encoder ablation</b>, frozen Concerto-large against Sonata, under the predicted affordance type of Table 1. The probe columns read the frozen features before any head (Section G). The AffordBot-72B row repeats the published numbers of Table 1.</figcaption>
+  <div class="table-wrap"><table>
+    <thead><tr class="grp"><th colspan="2"></th><th colspan="3">SceneFun3D</th><th colspan="2">Feature probe</th></tr><tr><th>Method / encoder</th><th>Dim</th><th>AP<sub>50</sub></th><th>AP<sub>25</sub></th><th>mIoU</th><th>Margin</th><th>9-way</th></tr></thead>
+    <tbody>
+      <tr class="ours"><td><b>Concerto (ours)</b></td><td>1728</td><td><b>35.5</b></td><td><b>47.2</b></td><td><b>22.3</b></td><td><b>0.129</b></td><td><b>0.846</b></td></tr>
+      <tr class=""><td>Sonata</td><td>1232</td><td>27.9</td><td>40.9</td><td>16.1</td><td>0.076</td><td>0.767</td></tr>
+      <tr class="rule"><td colspan="7"></td></tr>
+      <tr class=""><td>AffordBot-72B (published)</td><td>–</td><td>20.0</td><td>23.3</td><td>14.0</td><td>–</td><td>–</td></tr>
+    </tbody>
+  </table></div>
+</figure>
   </div>
+  <figure class="ptable" id="table3">
+  <figcaption><span class="tnum">Table 3</span> <b>Swapping the query-understanding VLM</b>, with the Concerto backbone and all downstream stages fixed. <i>Parse</i> measures affordance-type accuracy and <i>View</i> the fraction of the 445 queries whose selected view shows the target. <i>Fixed parse</i>: the parse of Qwen3.5-9B.</figcaption>
+  <div class="table-wrap"><table>
+    <thead><tr class="grp"><th colspan="7"></th><th colspan="2">Fixed parse</th></tr><tr><th>VLM</th><th>used by</th><th>Parse</th><th>View</th><th>AP<sub>50</sub></th><th>AP<sub>25</sub></th><th>mIoU</th><th>View</th><th>mIoU</th></tr></thead>
+    <tbody>
+      <tr class=""><td>Qwen2.5-VL-32B</td><td>AffordBot-32B</td><td>0.598</td><td>0.802</td><td>32.6</td><td>43.2</td><td>21.3</td><td>0.796</td><td>22.3</td></tr>
+      <tr class=""><td>Qwen2.5-VL-72B</td><td>AffordBot/TASA</td><td>0.611</td><td>0.805</td><td>34.2</td><td>44.5</td><td>21.8</td><td>0.802</td><td><b>22.4</b></td></tr>
+      <tr class=""><td>Qwen3-VL-2B</td><td>–</td><td><b>0.649</b></td><td>0.647</td><td>26.5</td><td>35.3</td><td>17.4</td><td>0.649</td><td>19.4</td></tr>
+      <tr class=""><td>Qwen3-VL-8B</td><td>UniFunc3D-8B</td><td>0.618</td><td>0.807</td><td>33.3</td><td>43.6</td><td>21.3</td><td>0.811</td><td>21.9</td></tr>
+      <tr class=""><td>Qwen3-VL-30B-A3B</td><td>UniFunc3D-30B</td><td>0.605</td><td>0.760</td><td>31.2</td><td>41.4</td><td>19.8</td><td>0.771</td><td>20.8</td></tr>
+      <tr class=""><td>Qwen3.5-2B</td><td>–</td><td>0.647</td><td>0.739</td><td>28.1</td><td>37.8</td><td>18.2</td><td>0.746</td><td>20.6</td></tr>
+      <tr class="ours"><td><b>Qwen3.5-9B (ours)</b></td><td>–</td><td>0.609</td><td><b>0.843</b></td><td><b>35.5</b></td><td><b>47.2</b></td><td><b>22.3</b></td><td><b>0.843</b></td><td>22.3</td></tr>
+    </tbody>
+  </table></div>
+</figure>
+  <figure class="ptable" id="table5">
+  <figcaption><span class="tnum">Table 5</span> <b>Stage-wise outcome of the validation queries</b> under the ground-truth type. The rows partition the set, and the last two columns split each row by target visibility in the selected view.</figcaption>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Stage</th><th>Outcome</th><th>Queries</th><th>Share</th><th>Visible</th><th>Hidden</th></tr></thead>
+    <tbody>
+      <tr class=""><td>Type head + feature-cut</td><td>target absent from the candidate pool</td><td>58</td><td>13.0</td><td>39</td><td>19</td></tr>
+      <tr class=""><td>ROI selector (frozen)</td><td>covering candidate outside the region</td><td>88</td><td>19.8</td><td>24</td><td>64</td></tr>
+      <tr class=""><td>Set-selector</td><td>wrong candidate chosen</td><td>31</td><td>7.0</td><td>26</td><td>5</td></tr>
+      <tr class="rule"><td colspan="6"></td></tr>
+      <tr class="ours"><td>Correct instance recovered</td><td></td><td><b>268</b></td><td><b>60.2</b></td><td>231</td><td>37</td></tr>
+      <tr class="rule"><td colspan="6"></td></tr>
+      <tr class=""><td>Total</td><td></td><td>445</td><td>100.0</td><td>320</td><td>125</td></tr>
+    </tbody>
+  </table></div>
+</figure>
+  <div class="tgrid">
+    <figure class="ptable" id="table6">
+  <figcaption><span class="tnum">Table 6</span> <b>Selection rules on identical candidate sets</b>, under the predicted type of Table 1. Parser, view, region and candidates are fixed; only the rule that picks one candidate changes. <i>Sel.</i> as in Table 2, over the 365 queries whose candidate pool covers the target.</figcaption>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Selection rule</th><th>Sel.</th><th>AP<sub>50</sub></th><th>AP<sub>25</sub></th><th>mIoU</th></tr></thead>
+    <tbody>
+      <tr class=""><td>Random</td><td>0.123</td><td>10.6</td><td>14.4</td><td>6.5</td></tr>
+      <tr class=""><td>Sort by ordinal + qualifier</td><td>0.129</td><td>10.8</td><td>14.4</td><td>6.9</td></tr>
+      <tr class=""><td>Sort by ordinal only</td><td>0.129</td><td>12.8</td><td>16.9</td><td>7.9</td></tr>
+      <tr class=""><td>Proposal nearest to the set centroid</td><td>0.140</td><td>14.8</td><td>18.2</td><td>8.6</td></tr>
+      <tr class=""><td>Largest cluster</td><td>0.285</td><td>15.7</td><td>22.3</td><td>11.2</td></tr>
+      <tr class="rule"><td colspan="5"></td></tr>
+      <tr class=""><td>Qwen2.5-VL-72B</td><td>0.200</td><td>17.3</td><td>22.3</td><td>10.8</td></tr>
+      <tr class=""><td>Qwen3.5-9B</td><td>0.238</td><td>19.6</td><td>26.3</td><td>12.5</td></tr>
+      <tr class="rule"><td colspan="5"></td></tr>
+      <tr class=""><td>Set attention, no language</td><td>0.310</td><td>18.2</td><td>25.8</td><td>13.0</td></tr>
+      <tr class=""><td>Selector w/o candidate self-attention</td><td>0.449</td><td>27.2</td><td>36.9</td><td>18.1</td></tr>
+      <tr class=""><td>Selector, SA replaced by parameter-matched FFN</td><td>0.441</td><td>27.0</td><td>36.0</td><td>17.6</td></tr>
+      <tr class="rule"><td colspan="5"></td></tr>
+      <tr class="ours"><td><b>Set-selector (ours)</b></td><td><b>0.679</b></td><td><b>35.5</b></td><td><b>47.2</b></td><td><b>22.3</b></td></tr>
+    </tbody>
+  </table></div>
+</figure>
+    <figure class="figure radar-fig">
+  <img src="static/images/radar.jpg" alt="Radar chart across SceneFun3D, AGPIL and LASO" loading="lazy">
+  <figcaption><b>Breadth across three benchmarks.</b> MAGPIE against the strongest point-cloud-only baseline of each
+    benchmark: AffordBot-72B on SceneFun3D (AP, AP<sub>50</sub>, AP<sub>25</sub>, mIoU) and PointRefer on the seen and
+    unseen splits of AGPIL (full view) and LASO (mIoU). Each axis is scaled independently.</figcaption>
+</figure>
+  </div>
+
+  <h3 class="rsub">Object-level transfer: AGPIL and LASO</h3>
+  <p class="note rnote">Gray shading marks methods that use 2D data of the task.</p>
+  <figure class="ptable" id="table7">
+  <figcaption><span class="tnum">Table 7</span> <b>Language-guided affordance grounding on AGPIL, full-view setting.</b></figcaption>
+  <div class="table-wrap"><table>
+    <thead><tr class="grp"><th colspan="2"></th><th colspan="4">Seen</th><th colspan="4">Unseen</th></tr><tr><th>Method</th><th>2D</th><th>mIoU↑</th><th>AUC↑</th><th>SIM↑</th><th>MAE↓</th><th>mIoU↑</th><th>AUC↑</th><th>SIM↑</th><th>MAE↓</th></tr></thead>
+    <tbody>
+      <tr class=""><td>3DAN</td><td>×</td><td>13.41</td><td>80.67</td><td>0.483</td><td>0.114</td><td>5.22</td><td>66.52</td><td>0.301</td><td>0.156</td></tr>
+      <tr class="shade"><td>IAGNet</td><td>✓</td><td>20.51</td><td>84.85</td><td>0.545</td><td>0.098</td><td>7.95</td><td>71.84</td><td>0.352</td><td>0.127</td></tr>
+      <tr class=""><td>OpenAD</td><td>×</td><td>19.93</td><td>85.84</td><td>0.587</td><td>0.094</td><td>7.81</td><td>73.75</td><td>0.370</td><td>0.119</td></tr>
+      <tr class=""><td>PointRefer</td><td>×</td><td>20.02</td><td>87.66</td><td>0.595</td><td>0.091</td><td>8.13</td><td>75.45</td><td>0.385</td><td>0.118</td></tr>
+      <tr class="shade"><td>LMAff3D</td><td>✓</td><td>21.23</td><td><b>88.95</b></td><td><b>0.610</b></td><td><b>0.082</b></td><td><b>9.03</b></td><td><b>77.41</b></td><td><b>0.409</b></td><td><b>0.095</b></td></tr>
+      <tr class="rule"><td colspan="10"></td></tr>
+      <tr class="ours"><td><b>MAGPIE (ours)<sup>§</sup></b></td><td>×</td><td><b>22.70</b></td><td>81.87</td><td>0.541</td><td>0.115</td><td>8.97</td><td>68.08</td><td>0.342</td><td>0.138</td></tr>
+    </tbody>
+  </table></div><p class="tfoot">§ Concerto is pretrained by its authors through self-supervision jointly on 2D and 3D data of public indoor scans, with no task labels.</p>
+</figure>
+  <figure class="ptable" id="table8">
+  <figcaption><span class="tnum">Table 8</span> <b>Language-guided affordance grounding on LASO.</b></figcaption>
+  <div class="table-wrap"><table>
+    <thead><tr class="grp"><th colspan="2"></th><th colspan="4">Seen</th><th colspan="4">Unseen</th></tr><tr><th>Method</th><th>2D</th><th>mIoU↑</th><th>AUC↑</th><th>SIM↑</th><th>MAE↓</th><th>mIoU↑</th><th>AUC↑</th><th>SIM↑</th><th>MAE↓</th></tr></thead>
+    <tbody>
+      <tr class=""><td>ReferTrans</td><td>×</td><td>13.7</td><td>79.8</td><td>0.497</td><td>0.124</td><td>10.2</td><td>69.1</td><td>0.432</td><td>0.145</td></tr>
+      <tr class=""><td>3D-SPS</td><td>×</td><td>11.4</td><td>76.2</td><td>0.433</td><td>0.138</td><td>7.9</td><td>68.8</td><td>0.402</td><td>0.158</td></tr>
+      <tr class=""><td>ReLA</td><td>×</td><td>15.2</td><td>78.9</td><td>0.532</td><td>0.118</td><td>10.7</td><td>69.7</td><td>0.429</td><td>0.144</td></tr>
+      <tr class=""><td>IAGNet</td><td>×</td><td>17.8</td><td>82.3</td><td>0.561</td><td>0.109</td><td>12.9</td><td>77.8</td><td>0.443</td><td>0.129</td></tr>
+      <tr class=""><td>PointRefer</td><td>×</td><td>20.8</td><td>87.3</td><td>0.629</td><td>0.093</td><td>14.6</td><td>80.2</td><td>0.507</td><td>0.119</td></tr>
+      <tr class="shade"><td>GEAL</td><td>✓</td><td><b>22.0</b></td><td>86.7</td><td>0.634</td><td><b>0.092</b></td><td>16.7</td><td>80.9</td><td>0.567</td><td><b>0.106</b></td></tr>
+      <tr class=""><td>CMAT<sup>†</sup></td><td>×</td><td>21.7</td><td><b>88.2</b></td><td><b>0.681</b></td><td>0.096</td><td>17.5</td><td><b>82.9</b></td><td><b>0.625</b></td><td>0.112</td></tr>
+      <tr class="rule"><td colspan="10"></td></tr>
+      <tr class="ours"><td><b>MAGPIE (ours)<sup>§</sup></b></td><td>×</td><td>21.4</td><td>82.0</td><td>0.561</td><td>0.124</td><td><b>19.5</b></td><td>80.9</td><td>0.529</td><td>0.125</td></tr>
+    </tbody>
+  </table></div><p class="tfoot">† 2D foundation-model features enter only the pretraining of the CMAT point encoder, on Objaverse and Behavior-1K. § Concerto is pretrained by its authors through self-supervision jointly on 2D and 3D data of public indoor scans, with no task labels.</p>
+</figure>
 </section>
+<!-- RESULTS:END -->
 
 <section class="container narrow" id="bibtex">
   <h2>BibTeX</h2>

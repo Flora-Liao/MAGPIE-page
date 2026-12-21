@@ -166,13 +166,38 @@ thead th { background: var(--bg-soft); font-weight: 600; color: var(--ink-2); bo
 tbody tr + tr td { border-top: 1px solid var(--line); }
 tr.ours td { background: rgba(175, 222, 220, .4); }
 .note { color: var(--ink-3); font-size: .85rem; margin: 8px 0 0; }
-.bars { margin-top: 10px; display: flex; flex-direction: column; gap: 7px; }
-.bar { display: grid; grid-template-columns: 190px 1fr 44px; gap: 10px; align-items: center; font-size: .85rem; color: var(--ink-2); }
-.bar .track { height: 12px; border-radius: 999px; background: #e9f0ec; overflow: hidden; }
-.bar .fill { height: 100%; border-radius: 999px; background: var(--sage); width: 0; transition: width .9s cubic-bezier(.2, .7, .2, 1); }
-.bar.ours .fill { background: linear-gradient(90deg, var(--mauve), #5e8f8a); }
-.bar.ours { color: var(--ink); font-weight: 600; }
-.bar .v { text-align: right; font-family: "JetBrains Mono", monospace; font-size: .8rem; }
+
+/* paper tables */
+.rsub { font: 700 1.25rem/1.3 "Source Serif 4", Georgia, serif; margin: 40px 0 14px; padding-bottom: 6px; border-bottom: 2px solid var(--teal); }
+.rnote { margin: -6px 0 12px; }
+.tgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; margin-bottom: 28px; }
+.ptable { margin: 0 0 28px; }
+.tgrid > * { min-width: 0; }
+.tgrid .ptable { margin: 0; }
+.ptable:not(.wide) { max-width: 100%; }
+#table1 td:nth-child(2), #table1 td:nth-child(3), #table1 th:nth-child(2), #table1 th:nth-child(3),
+#table7 td:nth-child(2), #table8 td:nth-child(2), #table7 tr:not(.grp) th:nth-child(2), #table8 tr:not(.grp) th:nth-child(2) { text-align: center; }
+#table3 td:nth-child(2), #table3 tr:not(.grp) th:nth-child(2), #table5 td:nth-child(2), #table5 th:nth-child(2) { text-align: left; color: var(--ink-2); }
+#table3, #table5, #table7, #table8 { max-width: 860px; margin-left: auto; margin-right: auto; }
+.ptable figcaption { margin: 0 0 10px; font-size: .86rem; color: var(--ink-2); line-height: 1.5; }
+.tnum { display: inline-block; margin-right: 6px; padding: 0 8px; border-radius: 6px; font-size: .76rem; font-weight: 700; letter-spacing: .03em; color: #fff; background: var(--mauve); vertical-align: 1px; }
+.ptable table { font-size: .84rem; font-variant-numeric: tabular-nums; }
+.ptable.wide table { font-size: .9rem; }
+.ptable th, .ptable td { padding: 6px 10px; text-align: right; white-space: nowrap; }
+.ptable th:first-child, .ptable td:first-child { text-align: left; }
+.ptable thead th { background: var(--mint); color: var(--ink); font-weight: 600; border-bottom: 1px solid var(--line); }
+.ptable tr.grp th { background: var(--mint); border-bottom: 0; text-align: center; font-weight: 600; color: var(--ink-2); padding-bottom: 0; }
+.ptable tr.grp th:not(:empty) { border-bottom: 1px solid var(--sage); }
+.ptable tbody tr td { border-top: 1px solid #eef2ef; }
+.ptable tr.shade td { background: #f1f2f1; }
+.ptable tr.ours td { background: rgba(175, 222, 220, .42); }
+.ptable tr.section td { font-style: italic; color: var(--ink-3); text-align: left; padding-top: 10px; font-size: .8rem; }
+.ptable tr.rule td { padding: 0; height: 0; border-top: 1.5px solid var(--sage); }
+.ptable sup { font-size: .7em; }
+.tfoot { margin: 8px 2px 0; font-size: .76rem; color: var(--ink-3); line-height: 1.45; }
+.radar-fig img { max-width: 520px; margin: 0 auto; }
+#table2 td:first-child, #table5 td:first-child { padding-left: 14px; }
+#table2 tr.section td:first-child { padding-left: 10px; }
 
 /* ---------- bibtex / footer ---------- */
 .bib { position: relative; }
@@ -189,10 +214,20 @@ tr.ours td { background: rgba(175, 222, 220, .4); }
   .qcard { min-width: 230px; }
   .stage-strip { grid-template-columns: repeat(4, 1fr); }
   .results-grid { grid-template-columns: 1fr; }
+  .tgrid { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .steps { grid-template-columns: 1fr; }
   .viewer { height: 420px; }
   .stage-strip { grid-template-columns: repeat(2, 1fr); }
   .bar { grid-template-columns: 130px 1fr 40px; }
+}
+
+/* small screens: keep the method column visible while a wide table scrolls sideways */
+@media (max-width: 900px) {
+  .ptable td:first-child, .ptable th:first-child { position: sticky; left: 0; z-index: 1; background: #fff; box-shadow: 1px 0 0 var(--line); }
+  .ptable thead th:first-child { background: var(--mint); }
+  .ptable tr.shade td:first-child { background: #f1f2f1; }
+  .ptable tr.ours td:first-child { background: #dcefed; }
+  .ptable tr.section td:first-child, .ptable tr.rule td:first-child { position: static; box-shadow: none; }
 }

@@ -178,17 +178,6 @@ $('#stages').addEventListener('click', (e) => {
 lb.onclick = () => { lb.hidden = true; };
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.hidden = true; });
 
-// selector ablation bars (Table R1 of the public OpenReview discussion, AP50)
-const BARS = [['Random', 10.6], ['Qwen2.5-VL-72B picks', 17.3], ['Qwen3.5-9B picks', 19.6],
-              ['Set attention, no language', 18.2], ['No candidate self-attention', 27.2], ['Set-Selector (ours)', 35.5]];
-$('#selbars').innerHTML = BARS.map(([k, v], i) =>
-  `<div class="bar${i === BARS.length - 1 ? ' ours' : ''}"><span>${k}</span><div class="track"><div class="fill" data-w="${v / 40 * 100}"></div></div><span class="v">${v.toFixed(1)}</span></div>`).join('')
-  + '<p class="note">AP<sub>50</sub>, SceneFun3D validation.</p>';
-const fillBars = () => $('#selbars').querySelectorAll('.fill').forEach((f) => { f.style.width = f.dataset.w + '%'; });
-new IntersectionObserver((es, ob) => es.forEach((e) => { if (e.isIntersecting) { fillBars(); ob.disconnect(); } }),
-  { threshold: 0.2 }).observe($('#selbars'));
-setTimeout(fillBars, 6000);   // fallback, e.g. for print or full-page capture
-
 $('#copy-bib').onclick = async (e) => {
   await navigator.clipboard.writeText($('#bib-text').textContent);
   e.target.textContent = 'Copied'; setTimeout(() => { e.target.textContent = 'Copy'; }, 1500);
