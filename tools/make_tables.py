@@ -169,18 +169,16 @@ SECTION = f'''<!-- RESULTS:BEGIN -->
 <section class="container" id="results">
   <h2 class="center">Results</h2>
 
+  {RADAR}
+
   <h3 class="rsub">Scene-level grounding on SceneFun3D</h3>
   {T1}
 
   <h3 class="rsub">Analysis</h3>
   {T2}
-  {T3}
-  {T4}
-  {T5}
-  <div class="tgrid">
-    {T6}
-    {RADAR}
-  </div>
+  {T6}
+  <p class="more">More analyses are in the <a href="https://openreview.net/forum?id=7l7yCCeSYj" target="_blank" rel="noopener">paper</a>:
+    swapping the query-understanding VLM, the encoder ablation, stage-wise failure analysis, and per-type and per-view breakdowns.</p>
 
   <h3 class="rsub">Object-level transfer: AGPIL and LASO</h3>
   <p class="note rnote">Gray shading marks methods that use 2D data of the task.</p>
