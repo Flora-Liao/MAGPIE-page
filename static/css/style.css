@@ -246,3 +246,15 @@ tr.ours td { background: rgba(175, 222, 220, .4); }
 }
 .step:nth-child(3) { border-color: rgba(145, 168, 164, .6); }
 .step:nth-child(4) { border-color: rgba(119, 104, 113, .35); }
+
+/* teaser: (a) overview and (b) radar side by side at equal height, as in the paper (widths 0.561 / 0.419) */
+.teaser-row { display: flex; gap: 2%; align-items: flex-end; }
+.teaser-a { flex: 0 0 56.1%; }
+.teaser-b { flex: 0 0 41.9%; }
+.teaser-row img { width: 100%; }
+.teaser .sub { margin: 6px 0 0; text-align: center; font-size: .88rem; color: var(--ink-2); }
+@media (max-width: 760px) {
+  .teaser-row { flex-direction: column; gap: 18px; align-items: stretch; }
+  .teaser-a, .teaser-b { flex: none; }
+  .teaser-b img { max-width: 440px; margin: 0 auto; }
+}

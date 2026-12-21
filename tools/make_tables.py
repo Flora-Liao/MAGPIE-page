@@ -169,8 +169,6 @@ SECTION = f'''<!-- RESULTS:BEGIN -->
 <section class="container" id="results">
   <h2 class="center">Results</h2>
 
-  {RADAR}
-
   <h3 class="rsub">Scene-level grounding on SceneFun3D</h3>
   {T1}
 

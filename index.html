@@ -39,11 +39,23 @@
 <main>
 
 <section class="container">
-  <figure class="figure">
-    <img src="static/images/overview.jpg" alt="Overview: view-based prior work versus MAGPIE" loading="eager">
-    <figcaption><b>Where the instance decision is made.</b> View-based methods route the decision through 2D views of
-      the scene, captured or rendered, and let a VLM select the instance. MAGPIE uses the VLM only for coarse region
-      parsing and resolves the final choice among candidate instances directly in 3D.</figcaption>
+  <figure class="figure teaser">
+    <div class="teaser-row">
+      <div class="teaser-a">
+        <img src="static/images/overview.jpg" alt="Overview: view-based prior work versus MAGPIE" loading="eager">
+        <p class="sub">(a) Where the instance decision is made.</p>
+      </div>
+      <div class="teaser-b">
+        <img src="static/images/radar.jpg" alt="Radar chart across SceneFun3D, AGPIL and LASO" loading="eager">
+        <p class="sub">(b) Breadth across three benchmarks.</p>
+      </div>
+    </div>
+    <figcaption><b>Overview.</b> (a) View-based methods route the decision through 2D views of the scene, captured or
+      rendered, and let a VLM select the instance, whereas MAGPIE uses the VLM only for coarse region parsing and
+      resolves the final choice among candidate instances directly in 3D. (b) MAGPIE against the strongest
+      point-cloud-only baseline of each benchmark: AffordBot-72B on the SceneFun3D validation split (AP,
+      AP<sub>50</sub>, AP<sub>25</sub>, mIoU) and PointRefer on the seen and unseen splits of AGPIL (full view) and
+      LASO (mIoU). Each axis is scaled independently.</figcaption>
   </figure>
   <div class="tldr">
     <span class="tag">TL;DR</span>
@@ -159,13 +171,6 @@
 <!-- RESULTS:BEGIN -->
 <section class="container" id="results">
   <h2 class="center">Results</h2>
-
-  <figure class="figure radar-fig">
-  <img src="static/images/radar.jpg" alt="Radar chart across SceneFun3D, AGPIL and LASO" loading="lazy">
-  <figcaption><b>Breadth across three benchmarks.</b> MAGPIE against the strongest point-cloud-only baseline of each
-    benchmark: AffordBot-72B on SceneFun3D (AP, AP<sub>50</sub>, AP<sub>25</sub>, mIoU) and PointRefer on the seen and
-    unseen splits of AGPIL (full view) and LASO (mIoU). Each axis is scaled independently.</figcaption>
-</figure>
 
   <h3 class="rsub">Scene-level grounding on SceneFun3D</h3>
   <figure class="ptable wide" id="table1">
