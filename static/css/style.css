@@ -84,12 +84,22 @@ figcaption { color: var(--ink-2); font-size: .93rem; margin-top: 12px; line-heig
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 18px; }
 .step { padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; position: relative; }
 .step p { margin: 0; font-size: .93rem; color: var(--ink-2); line-height: 1.55; }
-.step.accent { border-color: var(--teal); background: linear-gradient(180deg, rgba(175, 222, 220, .45), #fff 70%); }
+/* one palette colour per step: tint (--c), border and number badge (--d, a darker shade of the same hue) */
+.step { --c: 196, 215, 242; --d: #5f7fae; border-color: rgba(var(--c), .9);
+  --b: .9;
+  background: linear-gradient(180deg, rgba(var(--c), .55), rgba(var(--c), .12) 75%); }
+.step:nth-child(1) { --c: 196, 215, 242; --d: #5f7fae; }   /* C4D7F2 periwinkle */
+.step:nth-child(2) { --c: 175, 222, 220; --d: #4f8f8b; }   /* AFDEDC pale teal */
+.step:nth-child(3) { --c: 145, 168, 164; --d: #4d6662; }   /* 91A8A4 sage */
+.step:nth-child(4) { --c: 119, 104, 113; --d: #5f525b; }   /* 776871 mauve */
+.step:nth-child(3) { background: linear-gradient(180deg, rgba(var(--c), .42), rgba(var(--c), .1) 75%); }
+.step:nth-child(4) { background: linear-gradient(180deg, rgba(var(--c), .26), rgba(var(--c), .06) 75%); }
+.step h3 { color: var(--d); }
 .step-num {
   width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .85rem;
   color: #fff; background: var(--mauve); margin-bottom: 10px;
 }
-.step.accent .step-num { background: #5e8f8a; }
+.step .step-num { background: var(--d); }
 
 /* ---------- demo ---------- */
 .demo-band { background: linear-gradient(180deg, var(--mint), #f6faf8); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 56px 0 48px; margin-top: 56px; }
@@ -231,3 +241,5 @@ tr.ours td { background: rgba(175, 222, 220, .4); }
   .ptable tr.ours td:first-child { background: #dcefed; }
   .ptable tr.section td:first-child, .ptable tr.rule td:first-child { position: static; box-shadow: none; }
 }
+.step:nth-child(3) { border-color: rgba(145, 168, 164, .6); }
+.step:nth-child(4) { border-color: rgba(119, 104, 113, .35); }
