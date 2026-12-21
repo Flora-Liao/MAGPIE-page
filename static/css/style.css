@@ -261,3 +261,13 @@ tr.ours td { background: rgba(175, 222, 220, .4); }
 
 .pipeline { margin: 18px 0 26px; }
 .pipeline img { border-radius: var(--radius); box-shadow: var(--shadow); }
+
+/* explanation above each table */
+.tnote { max-width: 860px; margin: 6px auto 16px; padding: 14px 18px 10px; border-radius: 12px; background: #fff;
+  border: 1px solid var(--line); border-left: 4px solid var(--sage); }
+#results > .tnote:first-of-type { max-width: none; }
+.tnote .thead { margin: 0 0 6px; font-weight: 700; color: var(--ink); }
+.tnote ul { margin: 0; padding-left: 1.1em; color: var(--ink-2); font-size: .92rem; line-height: 1.55; }
+.tnote li { margin-bottom: 5px; }
+.tnote li::marker { color: var(--sage); }
+.rnote { max-width: 860px; margin-left: auto !important; margin-right: auto !important; }

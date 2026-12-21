@@ -158,6 +158,47 @@ T8 = table(8, '<b>Language-guided affordance grounding on LASO.</b>', OBJ_HEAD,
     foot='† 2D foundation-model features enter only the pretraining of the CMAT point encoder, on Objaverse and '
          'Behavior-1K. ' + CONCERTO)
 
+def note(head, bullets):
+    lis = ''.join(f'<li>{b}</li>' for b in bullets)
+    return f'<div class="tnote"><p class="thead">{head}</p><ul>{lis}</ul></div>'
+
+
+N1 = note('MAGPIE is the best point-cloud-only method on every metric.', [
+    'The upper block reads the captured RGB-D frames; the lower block, MAGPIE included, sees only the point cloud.',
+    'Against the reproduced AffordBot-72B, the only prior method with the same input, MAGPIE gains <b>+7.5 AP</b> and '
+    '<b>+22.7 AP<sub>25</sub></b> with a language model one-eighth the size: the correct sibling is selected far more often.',
+    'Against RGB pipelines, MAGPIE has the highest AP<sub>50</sub> in the table and beats TASA-72B and UniFunc3D-8B on '
+    'mIoU; UniFunc3D-30B keeps the lead on AP<sub>25</sub>, mIoU and recall, but a pipeline reading captured frames '
+    'cannot recover an instance no camera ever saw.',
+    'Giving MAGPIE the ground-truth affordance type adds 2.6 mIoU: the cost of type-prediction errors, mostly '
+    '<i>hook_pull</i> vs. <i>pinch_pull</i>.'])
+
+N2 = note('The refine head owns the boundary; the selector owns the choice.', [
+    'Removing the refine head leaves the selection hit rate unchanged (69.3), yet mIoU drops by 6.1 and '
+    'AP<sub>25</sub> by 12.6: the right instance is still chosen, its mask is just looser.',
+    'Feature-cut sets the unit that selection works on. Without it the hit rate peaks (70.6) but mIoU falls to 23.1, '
+    'because merged neighbours form one blob that is easy to hit and loose to segment; τ = 0.99 fragments the '
+    'candidates and the hit rate collapses to 55.2. The default τ = 0.97 sits in between.',
+    'An oracle choice over the same candidates reaches 26.6 mIoU against 24.9: selection still has headroom.'])
+
+N6 = note('Comparing the candidates with each other is what makes selection work.', [
+    'The parser, view, region and candidate sets are fixed; only the rule that picks one candidate changes.',
+    'Hand-crafted rules reach 0.123–0.285 selection accuracy, and handing the same candidates to Qwen2.5-VL-72B or '
+    'Qwen3.5-9B reaches only 0.200 and 0.238, against <b>0.679</b> for the set-selector.',
+    'Removing the self-attention among candidates drops accuracy to 0.449, and a parameter-matched per-candidate FFN '
+    'in its place to 0.441: the <i>interaction</i>, not the capacity, accounts for 23 points.',
+    'Keeping the interaction but dropping the instruction gives 0.310: the arrangement alone does not say which '
+    'position (“leftmost”, “second”) the instruction names.'])
+
+N78 = note('The same recipe transfers to single objects.', [
+    'An already segmented object leaves nothing to locate and no siblings to choose among, so only the refine head '
+    'is kept, on the same frozen backbone, with 1.02M trained parameters and the affordance type predicted by the '
+    'same 9B parser.',
+    'Among methods that use no 2D data of the task, MAGPIE leads on mIoU in three of the four splits and trails '
+    'CMAT by 0.3 on LASO seen.',
+    'The lead is specific to mIoU: PointRefer stays ahead in ten of the twelve AUC, SIM and MAE entries. The result '
+    'shows competitive scene-to-object transfer rather than a new object-level state of the art.'])
+
 RADAR = '''<figure class="figure radar-fig">
   <img src="static/images/radar.jpg" alt="Radar chart across SceneFun3D, AGPIL and LASO" loading="lazy">
   <figcaption><b>Breadth across three benchmarks.</b> MAGPIE against the strongest point-cloud-only baseline of each
@@ -170,15 +211,19 @@ SECTION = f'''<!-- RESULTS:BEGIN -->
   <h2 class="center">Results</h2>
 
   <h3 class="rsub">Scene-level grounding on SceneFun3D</h3>
+  {N1}
   {T1}
 
   <h3 class="rsub">Analysis</h3>
+  {N2}
   {T2}
+  {N6}
   {T6}
   <p class="more">More analyses are in the <a href="https://openreview.net/forum?id=7l7yCCeSYj" target="_blank" rel="noopener">paper</a>:
     swapping the query-understanding VLM, the encoder ablation, stage-wise failure analysis, and per-type and per-view breakdowns.</p>
 
   <h3 class="rsub">Object-level transfer: AGPIL and LASO</h3>
+  {N78}
   <p class="note rnote">Gray shading marks methods that use 2D data of the task.</p>
   {T7}
   {T8}

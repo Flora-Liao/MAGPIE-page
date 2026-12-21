@@ -181,6 +181,7 @@
   <h2 class="center">Results</h2>
 
   <h3 class="rsub">Scene-level grounding on SceneFun3D</h3>
+  <div class="tnote"><p class="thead">MAGPIE is the best point-cloud-only method on every metric.</p><ul><li>The upper block reads the captured RGB-D frames; the lower block, MAGPIE included, sees only the point cloud.</li><li>Against the reproduced AffordBot-72B, the only prior method with the same input, MAGPIE gains <b>+7.5 AP</b> and <b>+22.7 AP<sub>25</sub></b> with a language model one-eighth the size: the correct sibling is selected far more often.</li><li>Against RGB pipelines, MAGPIE has the highest AP<sub>50</sub> in the table and beats TASA-72B and UniFunc3D-8B on mIoU; UniFunc3D-30B keeps the lead on AP<sub>25</sub>, mIoU and recall, but a pipeline reading captured frames cannot recover an instance no camera ever saw.</li><li>Giving MAGPIE the ground-truth affordance type adds 2.6 mIoU: the cost of type-prediction errors, mostly <i>hook_pull</i> vs. <i>pinch_pull</i>.</li></ul></div>
   <figure class="ptable wide" id="table1">
   <figcaption><span class="tnum">Table 1</span> <b>Task-driven affordance grounding on the SceneFun3D validation split.</b> The upper block consumes captured RGB-D frames and the lower block operates on the point cloud alone. Bold marks the best entry per column within a block, and shaded rows are concurrent arXiv preprints. * marks results we reproduced, ‡ results we could not reproduce and therefore quote from the original paper. The last block gives MAGPIE the ground-truth affordance type and is excluded from the bolding.</figcaption>
   <div class="table-wrap"><table>
@@ -206,6 +207,7 @@
 </figure>
 
   <h3 class="rsub">Analysis</h3>
+  <div class="tnote"><p class="thead">The refine head owns the boundary; the selector owns the choice.</p><ul><li>Removing the refine head leaves the selection hit rate unchanged (69.3), yet mIoU drops by 6.1 and AP<sub>25</sub> by 12.6: the right instance is still chosen, its mask is just looser.</li><li>Feature-cut sets the unit that selection works on. Without it the hit rate peaks (70.6) but mIoU falls to 23.1, because merged neighbours form one blob that is easy to hit and loose to segment; τ = 0.99 fragments the candidates and the hit rate collapses to 55.2. The default τ = 0.97 sits in between.</li><li>An oracle choice over the same candidates reaches 26.6 mIoU against 24.9: selection still has headroom.</li></ul></div>
   <figure class="ptable" id="table2">
   <figcaption><span class="tnum">Table 2</span> <b>Ablation on the SceneFun3D validation split</b>, under the ground-truth type. <i>Sel.</i> denotes the instance-selection accuracy that Section 4.4 defines.</figcaption>
   <div class="table-wrap"><table>
@@ -224,6 +226,7 @@
     </tbody>
   </table></div>
 </figure>
+  <div class="tnote"><p class="thead">Comparing the candidates with each other is what makes selection work.</p><ul><li>The parser, view, region and candidate sets are fixed; only the rule that picks one candidate changes.</li><li>Hand-crafted rules reach 0.123–0.285 selection accuracy, and handing the same candidates to Qwen2.5-VL-72B or Qwen3.5-9B reaches only 0.200 and 0.238, against <b>0.679</b> for the set-selector.</li><li>Removing the self-attention among candidates drops accuracy to 0.449, and a parameter-matched per-candidate FFN in its place to 0.441: the <i>interaction</i>, not the capacity, accounts for 23 points.</li><li>Keeping the interaction but dropping the instruction gives 0.310: the arrangement alone does not say which position (“leftmost”, “second”) the instruction names.</li></ul></div>
   <figure class="ptable" id="table6">
   <figcaption><span class="tnum">Table 6</span> <b>Selection rules on identical candidate sets</b>, under the predicted type of Table 1. Parser, view, region and candidates are fixed; only the rule that picks one candidate changes. <i>Sel.</i> as in Table 2, over the 365 queries whose candidate pool covers the target.</figcaption>
   <div class="table-wrap"><table>
@@ -250,6 +253,7 @@
     swapping the query-understanding VLM, the encoder ablation, stage-wise failure analysis, and per-type and per-view breakdowns.</p>
 
   <h3 class="rsub">Object-level transfer: AGPIL and LASO</h3>
+  <div class="tnote"><p class="thead">The same recipe transfers to single objects.</p><ul><li>An already segmented object leaves nothing to locate and no siblings to choose among, so only the refine head is kept, on the same frozen backbone, with 1.02M trained parameters and the affordance type predicted by the same 9B parser.</li><li>Among methods that use no 2D data of the task, MAGPIE leads on mIoU in three of the four splits and trails CMAT by 0.3 on LASO seen.</li><li>The lead is specific to mIoU: PointRefer stays ahead in ten of the twelve AUC, SIM and MAE entries. The result shows competitive scene-to-object transfer rather than a new object-level state of the art.</li></ul></div>
   <p class="note rnote">Gray shading marks methods that use 2D data of the task.</p>
   <figure class="ptable" id="table7">
   <figcaption><span class="tnum">Table 7</span> <b>Language-guided affordance grounding on AGPIL, full-view setting.</b></figcaption>
