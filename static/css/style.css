@@ -258,3 +258,6 @@ tr.ours td { background: rgba(175, 222, 220, .4); }
   .teaser-a, .teaser-b { flex: none; }
   .teaser-b img { max-width: 440px; margin: 0 auto; }
 }
+
+.pipeline { margin: 18px 0 26px; }
+.pipeline img { border-radius: var(--radius); box-shadow: var(--shadow); }

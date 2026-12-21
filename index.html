@@ -86,6 +86,14 @@
 
 <section class="container" id="method">
   <h2 class="center">How it works</h2>
+  <figure class="figure pipeline">
+    <img src="static/images/pipeline.jpg" alt="MAGPIE pipeline: ROI selector and proposals, set-selector and refine head" loading="lazy">
+    <figcaption><b>MAGPIE overview.</b> The ROI selector (<i>R</i>) parses the instruction into a description <i>z</i>,
+      a view <i>π</i> and a region <i>B</i>. The type head (<i>G</i>) proposes candidate instances <i>C</i>, the
+      set-selector (<i>S</i>) reasons over their geometry, relative arrangement and the language to commit to the
+      referred instance <i>c</i>*, and the refine head (<i>M</i>) turns it into the final mask <b>s</b>. <i>G</i>,
+      <i>S</i> and <i>M</i> train at probe scale on frozen models.</figcaption>
+  </figure>
   <div class="steps">
     <div class="step">
       <div class="step-num">1</div>
