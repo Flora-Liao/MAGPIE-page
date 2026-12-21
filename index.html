@@ -159,7 +159,6 @@
 <!-- RESULTS:BEGIN -->
 <section class="container" id="results">
   <h2 class="center">Results</h2>
-  <p class="center lead">All tables are reproduced from the ICLR 2027 camera-ready.</p>
 
   <h3 class="rsub">Scene-level grounding on SceneFun3D</h3>
   <figure class="ptable wide" id="table1">
@@ -187,8 +186,7 @@
 </figure>
 
   <h3 class="rsub">Analysis</h3>
-  <div class="tgrid">
-    <figure class="ptable" id="table2">
+  <figure class="ptable" id="table2">
   <figcaption><span class="tnum">Table 2</span> <b>Ablation on the SceneFun3D validation split</b>, under the ground-truth type. <i>Sel.</i> denotes the instance-selection accuracy that Section 4.4 defines.</figcaption>
   <div class="table-wrap"><table>
     <thead><tr><th></th><th>Sel.</th><th>AP</th><th>AP<sub>50</sub></th><th>AP<sub>25</sub></th><th>AR</th><th>AR<sub>50</sub></th><th>AR<sub>25</sub></th><th>mIoU</th></tr></thead>
@@ -206,19 +204,6 @@
     </tbody>
   </table></div>
 </figure>
-    <figure class="ptable" id="table4">
-  <figcaption><span class="tnum">Table 4</span> <b>Encoder ablation</b>, frozen Concerto-large against Sonata, under the predicted affordance type of Table 1. The probe columns read the frozen features before any head (Section G). The AffordBot-72B row repeats the published numbers of Table 1.</figcaption>
-  <div class="table-wrap"><table>
-    <thead><tr class="grp"><th colspan="2"></th><th colspan="3">SceneFun3D</th><th colspan="2">Feature probe</th></tr><tr><th>Method / encoder</th><th>Dim</th><th>AP<sub>50</sub></th><th>AP<sub>25</sub></th><th>mIoU</th><th>Margin</th><th>9-way</th></tr></thead>
-    <tbody>
-      <tr class="ours"><td><b>Concerto (ours)</b></td><td>1728</td><td><b>35.5</b></td><td><b>47.2</b></td><td><b>22.3</b></td><td><b>0.129</b></td><td><b>0.846</b></td></tr>
-      <tr class=""><td>Sonata</td><td>1232</td><td>27.9</td><td>40.9</td><td>16.1</td><td>0.076</td><td>0.767</td></tr>
-      <tr class="rule"><td colspan="7"></td></tr>
-      <tr class=""><td>AffordBot-72B (published)</td><td>–</td><td>20.0</td><td>23.3</td><td>14.0</td><td>–</td><td>–</td></tr>
-    </tbody>
-  </table></div>
-</figure>
-  </div>
   <figure class="ptable" id="table3">
   <figcaption><span class="tnum">Table 3</span> <b>Swapping the query-understanding VLM</b>, with the Concerto backbone and all downstream stages fixed. <i>Parse</i> measures affordance-type accuracy and <i>View</i> the fraction of the 445 queries whose selected view shows the target. <i>Fixed parse</i>: the parse of Qwen3.5-9B.</figcaption>
   <div class="table-wrap"><table>
@@ -231,6 +216,18 @@
       <tr class=""><td>Qwen3-VL-30B-A3B</td><td>UniFunc3D-30B</td><td>0.605</td><td>0.760</td><td>31.2</td><td>41.4</td><td>19.8</td><td>0.771</td><td>20.8</td></tr>
       <tr class=""><td>Qwen3.5-2B</td><td>–</td><td>0.647</td><td>0.739</td><td>28.1</td><td>37.8</td><td>18.2</td><td>0.746</td><td>20.6</td></tr>
       <tr class="ours"><td><b>Qwen3.5-9B (ours)</b></td><td>–</td><td>0.609</td><td><b>0.843</b></td><td><b>35.5</b></td><td><b>47.2</b></td><td><b>22.3</b></td><td><b>0.843</b></td><td>22.3</td></tr>
+    </tbody>
+  </table></div>
+</figure>
+  <figure class="ptable" id="table4">
+  <figcaption><span class="tnum">Table 4</span> <b>Encoder ablation</b>, frozen Concerto-large against Sonata, under the predicted affordance type of Table 1. The probe columns read the frozen features before any head (Section G). The AffordBot-72B row repeats the published numbers of Table 1.</figcaption>
+  <div class="table-wrap"><table>
+    <thead><tr class="grp"><th colspan="2"></th><th colspan="3">SceneFun3D</th><th colspan="2">Feature probe</th></tr><tr><th>Method / encoder</th><th>Dim</th><th>AP<sub>50</sub></th><th>AP<sub>25</sub></th><th>mIoU</th><th>Margin</th><th>9-way</th></tr></thead>
+    <tbody>
+      <tr class="ours"><td><b>Concerto (ours)</b></td><td>1728</td><td><b>35.5</b></td><td><b>47.2</b></td><td><b>22.3</b></td><td><b>0.129</b></td><td><b>0.846</b></td></tr>
+      <tr class=""><td>Sonata</td><td>1232</td><td>27.9</td><td>40.9</td><td>16.1</td><td>0.076</td><td>0.767</td></tr>
+      <tr class="rule"><td colspan="7"></td></tr>
+      <tr class=""><td>AffordBot-72B (published)</td><td>–</td><td>20.0</td><td>23.3</td><td>14.0</td><td>–</td><td>–</td></tr>
     </tbody>
   </table></div>
 </figure>

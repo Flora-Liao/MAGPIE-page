@@ -168,17 +168,14 @@ RADAR = '''<figure class="figure radar-fig">
 SECTION = f'''<!-- RESULTS:BEGIN -->
 <section class="container" id="results">
   <h2 class="center">Results</h2>
-  <p class="center lead">All tables are reproduced from the ICLR 2027 camera-ready.</p>
 
   <h3 class="rsub">Scene-level grounding on SceneFun3D</h3>
   {T1}
 
   <h3 class="rsub">Analysis</h3>
-  <div class="tgrid">
-    {T2}
-    {T4}
-  </div>
+  {T2}
   {T3}
+  {T4}
   {T5}
   <div class="tgrid">
     {T6}
