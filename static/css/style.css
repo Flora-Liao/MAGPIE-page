@@ -269,6 +269,5 @@ tr.ours td { background: rgba(175, 222, 220, .4); }
 .tnote ul { margin: 0; padding-left: 1.1em; color: var(--ink-2); font-size: .92rem; line-height: 1.55; }
 .tnote li { margin-bottom: 5px; }
 .tnote li::marker { color: var(--sage); }
-.rnote { max-width: 860px; margin-left: auto !important; margin-right: auto !important; }
 /* every explanation box / note shares one width, independent of the table below it */
-.tnote, .more, .rnote { box-sizing: border-box; width: 100%; max-width: 860px; margin-left: auto !important; margin-right: auto !important; }
+.tnote, .more, .rnote { box-sizing: border-box; width: 100%; max-width: none; margin-left: 0 !important; margin-right: 0 !important; }
